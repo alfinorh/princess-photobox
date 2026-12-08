@@ -1,1093 +1,600 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lovey Studio ♡</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Pacifico&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lovey Studio — Photobooth</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Lora:wght@500;600;700&family=Pacifico&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --pink: #e99ab5;
-  --light-pink: #fff0f5;
-  --dark-pink: #b95f83;
-  --text: #684b59;
+:root{--bg:#fff0f5;--edge:#e8b9ca;--ink:#a86682}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#fff7fa,#fceaf1);font-family:"DM Sans",sans-serif;color:#624653}
+header{text-align:center;padding:25px 12px}
+h1{font:40px Pacifico;color:#c47796;margin:0}
+header p{font-size:12px;color:#9d7c89}
+.app{max-width:1180px;margin:auto;padding:10px 16px 35px;display:grid;grid-template-columns:360px 1fr;gap:20px}
+.panel,.preview{background:#fffdfd;border:1px solid #f0dce4;border-radius:20px;padding:17px;box-shadow:0 10px 30px #b8759012}
+.panel{display:flex;flex-direction:column;gap:14px}
+.group{border-bottom:1px solid #f6e8ed;padding-bottom:13px}
+.group:last-child{border:0}
+h2{font:600 15px "Playfair Display";color:#8d5c72;margin:0 0 9px}
+.row{display:flex;gap:7px;flex-wrap:wrap}
+button,.btn,select,input[type=text],input[type=date]{font:inherit}
+button,.btn{border:1px solid #edcbd8;background:#fff5f8;color:#8b5870;border-radius:11px;padding:9px 11px;cursor:pointer;font-size:12px;font-weight:600}
+button:hover,.btn:hover{background:#fce5ed}
+.primary{background:#d98eaa!important;color:white!important}
+.danger{color:#b35e76}
+input[type=file]{display:none}
+.btn{display:inline-flex;align-items:center}
+.control{margin:9px 0}
+.control label{display:block;font-size:11px;color:#8c6b79;font-weight:600;margin-bottom:5px}
+.control input[type=range]{width:100%;accent-color:#d98eaa}
+.control input[type=color]{width:100%;height:30px;border:0;background:none}
+.control input[type=text],.control input[type=date],select{width:100%;padding:8px;border:1px solid #f0dce4;border-radius:9px;background:#fffafb;color:#624653;font-size:12px}
+.hint{font-size:10px;color:#a58b95;line-height:1.5}
+.layouts,.themes{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.themes{grid-template-columns:repeat(3,1fr)}
+.layouts button,.themes button{padding:8px 3px}
+.preview{position:sticky;top:12px;min-height:450px}
+.previewhead{display:flex;justify-content:space-between;align-items:center}
+.previewhead h2{margin:0}
+.wrap{display:flex;justify-content:center;overflow:auto;padding:16px 2px}
+#strip{position:relative;width:min(100%,420px);background:var(--bg);padding:18px;display:flex;flex-direction:column;gap:0;box-shadow:0 12px 28px #8c52621c;overflow:hidden}
+#grid{display:grid;gap:10px}
+.cell{overflow:hidden;background:#f5dce5;min-width:0;position:relative}
+.cell .frameArt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:0}
+.cell>img:not(.frameArt){width:100%;height:100%;object-fit:cover;display:block}
+.cell .photoContent{position:absolute;inset:7%;width:86%;height:86%;object-fit:cover;display:block;z-index:1;border-radius:2px}
+.cell .frameEmpty{position:absolute;inset:7%;height:86%;min-height:0;z-index:1}
+.empty{display:grid;place-items:center;height:100%;min-height:100px;color:#b78b9d;border:1px dashed #d9aebf;background:#fff8fa;font-size:12px}
+.footer{text-align:center;padding:13px 4px 3px;position:relative;z-index:2}
+.title{font:20px Pacifico;color:var(--ink);overflow-wrap:anywhere}
+.subtitle{font-size:10px;color:#b48a9b;margin-top:4px;overflow-wrap:anywhere}
+.date{font-size:10px;color:#b48a9b;margin-top:4px;letter-spacing:1px}
+#stickerLayer{position:absolute;inset:0;pointer-events:none}
+.sticker{position:absolute;pointer-events:auto;touch-action:none;cursor:grab;user-select:none;line-height:1;z-index:4;will-change:left,top;transform:translate3d(0,0,0)}
+.sticker:active{cursor:grabbing}
+.sticker.sel{outline:1px dashed #c47796;outline-offset:3px}
+#camera{display:none;position:fixed;inset:0;background:#3d2430aa;z-index:10;align-items:center;justify-content:center;padding:15px}
+#camera.open{display:flex}
+.camBox{background:white;border-radius:18px;padding:15px;width:min(520px,100%);text-align:center}
+.camBox video{width:100%;max-height:60vh;background:#21171c;border-radius:10px}
+#count{font-size:30px;color:#c47796;min-height:40px}
+#toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#704b5c;color:white;padding:9px 15px;border-radius:30px;font-size:12px;opacity:0;transition:.2s}
+#toast.show{opacity:1}
+@media(max-width:820px){
+ .app{grid-template-columns:1fr}
+ .preview{position:static;grid-row:1}
+ .panel{grid-row:2}
 }
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  padding: 30px 18px;
-  font-family: 'DM Sans', sans-serif;
-  background:
-    radial-gradient(circle at 10% 10%, #ffe0ec, transparent 35%),
-    radial-gradient(circle at 90% 90%, #f8d9e7, transparent 35%),
-    #fff8fb;
-  color: var(--text);
-}
-
-.container {
-  max-width: 1250px;
-  margin: auto;
-}
-
-header {
-  text-align: center;
-  margin-bottom: 28px;
-}
-
-.logo {
-  font-family: 'Pacifico', cursive;
-  font-size: 42px;
-  color: var(--dark-pink);
-}
-
-.subtitle {
-  font-size: 13px;
-  letter-spacing: 2px;
-  color: #bd8a9f;
-}
-
-.main {
-  display: grid;
-  grid-template-columns: 340px 1fr;
-  gap: 25px;
-  align-items: start;
-}
-
-.panel {
-  background: rgba(255,255,255,.85);
-  border: 1px solid #f5d9e5;
-  border-radius: 22px;
-  padding: 22px;
-  box-shadow: 0 8px 30px rgba(190,120,150,.08);
-}
-
-.panel h3 {
-  margin: 0 0 18px;
-  color: var(--dark-pink);
-  font-family: 'Playfair Display', serif;
-}
-
-.group {
-  margin-bottom: 21px;
-  padding-bottom: 18px;
-  border-bottom: 1px dashed #f1d5e1;
-}
-
-.group:last-child {
-  border: 0;
-  margin-bottom: 0;
-}
-
-.group-title {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  color: #b87591;
-  margin-bottom: 12px;
-  text-transform: uppercase;
-}
-
-label {
-  display: block;
-  font-size: 12px;
-  margin: 10px 0 6px;
-}
-
-input, select, button {
-  font-family: inherit;
-}
-
-input[type="text"],
-select {
-  width: 100%;
-  padding: 10px;
-  border: 1px solid #efd2df;
-  border-radius: 10px;
-  background: #fffafd;
-  color: var(--text);
-  outline: none;
-}
-
-input[type="color"] {
-  width: 100%;
-  height: 38px;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-
-input[type="range"] {
-  width: 100%;
-  accent-color: var(--pink);
-}
-
-input[type="file"] {
-  width: 100%;
-  font-size: 11px;
-}
-
-button {
-  border: none;
-  border-radius: 12px;
-  padding: 10px 13px;
-  cursor: pointer;
-  font-weight: 600;
-  transition: .2s;
-}
-
-button:hover {
-  transform: translateY(-2px);
-}
-
-.btn {
-  background: #f8dce8;
-  color: #995a75;
-}
-
-.btn-primary {
-  background: var(--pink);
-  color: white;
-}
-
-.btn-danger {
-  background: #ffe8ed;
-  color: #b65d78;
-}
-
-.btn-row {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.btn-row button {
-  flex: 1;
-}
-
-.templates {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-
-.template {
-  padding: 12px 5px;
-  font-size: 11px;
-  background: #fff0f5;
-  color: #a76882;
-  border: 1px solid #f4d9e4;
-}
-
-.template:hover {
-  background: #f8dce8;
-}
-
-.preview-area {
-  background: rgba(255,255,255,.65);
-  border: 1px solid #f3dce6;
-  border-radius: 22px;
-  padding: 25px;
-  min-height: 600px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  overflow: auto;
-}
-
-.preview-heading {
-  text-align: center;
-  margin-bottom: 20px;
-}
-
-.preview-heading h2 {
-  font-family: 'Playfair Display', serif;
-  color: var(--dark-pink);
-  margin: 0 0 5px;
-}
-
-.preview-heading p {
-  font-size: 12px;
-  color: #bd91a4;
-}
-
-#photobox {
-  position: relative;
-  width: 340px;
-  height: auto;
-  min-height: 0;
-  flex-shrink: 0;
-  padding: 20px;
-  background: #fff;
-  border: 7px solid #f3d6e2;
-  box-shadow: 0 12px 30px rgba(170,100,130,.15);
-  transition: width .25s ease;
-}
-
-#photos {
-  display: grid;
-  width: 100%;
-}
-
-.photo-slot {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-  background: #fcebf2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.photo-slot img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.empty {
-  color: #d79ab2;
-  font-size: 12px;
-  text-align: center;
-}
-
-.empty span {
-  display: block;
-  font-size: 28px;
-}
-
-.footer {
-  text-align: center;
-  padding-top: 15px;
-  min-height: 50px;
-  overflow-wrap: anywhere;
-}
-
-#footerTitle {
-  font-family: 'Pacifico', cursive;
-  font-size: 19px;
-  color: #c47c99;
-}
-
-#footerDate {
-  font-size: 9px;
-  letter-spacing: 2px;
-  color: #c49aaa;
-  margin-top: 5px;
-}
-
-#frameOverlay {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: fill;
-  pointer-events: none;
-  z-index: 5;
-}
-
-.decor {
-  position: absolute;
-  z-index: 6;
-  font-size: 25px;
-  cursor: grab;
-  user-select: none;
-  touch-action: none;
-}
-
-.decor.selected {
-  outline: 1px dashed #d879a0;
-  outline-offset: 4px;
-}
-
-.camera-box {
-  display: none;
-  margin-top: 12px;
-}
-
-.camera-box video {
-  width: 100%;
-  border-radius: 12px;
-  background: #eee;
-}
-
-.camera-box.active {
-  display: block;
-}
-
-.stickers {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.sticker-option {
-  font-size: 23px;
-  background: #fff0f5;
-  padding: 8px;
-  border-radius: 10px;
-  cursor: pointer;
-}
-
-.note {
-  font-size: 11px;
-  line-height: 1.5;
-  color: #bd91a4;
-  margin-top: 8px;
-}
-
-@media(max-width: 850px) {
-  .main {
-    grid-template-columns: 1fr;
-  }
-
-  .preview-area {
-    min-height: 400px;
-    padding: 18px 10px;
-  }
-}
-
-@media(max-width: 400px) {
-  #photobox {
-    max-width: 100%;
-  }
-
-  .logo {
-    font-size: 34px;
-  }
+@media(max-width:420px){
+ .app{padding:8px}
+ .panel,.preview{padding:12px}
+ h1{font-size:35px}
 }
 </style>
 </head>
-
 <body>
-<div class="container">
-
 <header>
-  <div class="logo">Lovey Studio ♡</div>
-  <div class="subtitle">CREATE YOUR LITTLE MEMORIES</div>
+<h1>Lovey Studio</h1>
+<p>a little place for your favorite memories ♡</p>
 </header>
 
-<div class="main">
-
-<aside class="panel">
-<h3>Customize Your Photobox ♡</h3>
+<main class="app">
+<section class="panel">
 
 <div class="group">
-  <div class="group-title">01 · Photos</div>
-
-  <label>Upload Photos</label>
-  <input type="file" id="photoUpload" accept="image/*" multiple>
-
-  <div class="btn-row" style="margin-top:10px">
-    <button class="btn" id="cameraOpen">Open Camera</button>
-    <button class="btn-danger" id="clearPhotos">Clear Photos</button>
-  </div>
-
-  <div class="camera-box" id="cameraBox">
-    <video id="camera" autoplay playsinline></video>
-    <div class="btn-row">
-      <button class="btn-primary" id="capture">Capture</button>
-      <button class="btn-danger" id="stopCamera">Close</button>
-    </div>
-    <div id="countdownText" style="text-align:center;margin-top:8px"></div>
-  </div>
-
-  <label>Polaroid Layout</label>
-  <select id="layout">
-    <option value="1">1 Photo · Portrait</option>
-    <option value="2">2 Photos · Side by Side</option>
-    <option value="3">3 Photos · Strip</option>
-    <option value="4" selected>4 Photos · 2 × 2 Grid</option>
-    <option value="6">6 Photos · 3 × 2 Grid</option>
-  </select>
-
-  <label>Photo Size</label>
-  <input type="range" id="photoHeight" min="65" max="190" value="120">
-  <div class="note">Ukuran foto otomatis menyesuaikan layout.</div>
+<h2>01 · Add your photos</h2>
+<div class="row">
+<label class="btn" for="photos">＋ Upload photos</label>
+<button id="openCam">♡ Open camera</button>
+</div>
+<input id="photos" type="file" accept="image/*" multiple>
+<p class="hint" id="countPhotos">0/6 photos selected</p>
+<button id="clearPhotos">Remove all photos</button>
 </div>
 
 <div class="group">
-  <div class="group-title">02 · Templates</div>
-  <div class="templates">
-    <button class="template" data-theme="coquette">🎀 Coquette</button>
-    <button class="template" data-theme="sweet">♡ Sweet Pink</button>
-    <button class="template" data-theme="lavender">💜 Lavender</button>
-    <button class="template" data-theme="cream">☁ Cream</button>
-    <button class="template" data-theme="cherry">🍒 Cherry</button>
-    <button class="template" data-theme="vintage">✿ Vintage</button>
-  </div>
-  <button class="btn" id="randomTheme" style="width:100%;margin-top:10px">Surprise Me ✨</button>
+<h2>02 · Photo layout</h2>
+<div class="layouts" id="layouts">
+<button data-n="1" class="primary">1</button>
+<button data-n="2">2</button>
+<button data-n="3">3</button>
+<button data-n="4">4</button>
+<button data-n="6">6</button>
+</div>
+<p class="hint">1: single · 2: side by side · 3: one column · 4: 2×2 · 6: 2 columns × 3 rows</p>
 </div>
 
 <div class="group">
-  <div class="group-title">03 · Frame Design</div>
-
-  <label>Background Color</label>
-  <input type="color" id="bgColor" value="#ffffff">
-
-  <label>Border Color</label>
-  <input type="color" id="borderColor" value="#f3d6e2">
-
-  <label>Text Color</label>
-  <input type="color" id="textColor" value="#c47c99">
-
-  <label>Border Thickness</label>
-  <input type="range" id="borderSize" min="0" max="25" value="7">
-
-  <label>Photo Gap</label>
-  <input type="range" id="photoGap" min="0" max="30" value="10">
-
-  <label>Photo Corner Radius</label>
-  <input type="range" id="photoRadius" min="0" max="35" value="5">
-
-  <label>Frame Padding</label>
-  <input type="range" id="padding" min="5" max="45" value="20">
-
-  <label>Custom Frame PNG/JPG</label>
-  <input type="file" id="frameUpload" accept="image/*">
-  <button class="btn-danger" id="removeFrame" style="width:100%;margin-top:8px">Remove Custom Frame</button>
+<h2>03 · Themes</h2>
+<div class="themes" id="themes">
+<button data-theme="coquette">Coquette</button>
+<button data-theme="sweet">Sweet Pink</button>
+<button data-theme="lavender">Lavender</button>
+<button data-theme="cream">Cream</button>
+<button data-theme="cherry">Cherry</button>
+<button data-theme="vintage">Vintage</button>
+</div>
+<button id="random" style="margin-top:7px">✧ Random theme</button>
 </div>
 
 <div class="group">
-  <div class="group-title">04 · Stickers</div>
-
-  <div class="stickers" id="stickerCollection">
-    <span class="sticker-option">🎀</span>
-    <span class="sticker-option">♡</span>
-    <span class="sticker-option">💗</span>
-    <span class="sticker-option">🌷</span>
-    <span class="sticker-option">🦋</span>
-    <span class="sticker-option">🍒</span>
-    <span class="sticker-option">✨</span>
-    <span class="sticker-option">🌸</span>
-    <span class="sticker-option">💌</span>
-    <span class="sticker-option">⭐</span>
-  </div>
-
-  <label>Sticker Size</label>
-  <input type="range" id="stickerSize" min="15" max="65" value="30">
-
-  <div class="btn-row">
-    <button class="btn" id="deleteSticker">Delete Selected</button>
-    <button class="btn-danger" id="clearStickers">Clear All</button>
-  </div>
+<h2>04 · Customize strip</h2>
+<div class="control"><label>Background</label><input id="bg" type="color" value="#fff0f5"></div>
+<div class="control"><label>Border color</label><input id="edge" type="color" value="#e8b9ca"></div>
+<div class="control"><label>Text color</label><input id="ink" type="color" value="#a86682"></div>
+<div class="control"><label>Border thickness: <span id="bwV">0</span> px</label><input id="bw" type="range" min="0" max="16" value="0"></div>
+<div class="control">
+<label><input id="photoOutline" type="checkbox" checked style="width:auto;accent-color:#d98eaa;vertical-align:middle"> Show photo outline</label>
+<span class="hint">Garis pinggir setiap foto. Bisa dimatikan kapan saja.</span>
+</div>
+<div class="control"><label>Photo outline thickness: <span id="photoBwv">2</span> px</label><input id="photoBw" type="range" min="0" max="10" value="2"></div>
+<div class="control"><label>Photo gap: <span id="gapV">10</span> px</label><input id="gap" type="range" min="0" max="28" value="10"></div>
+<div class="control"><label>Corner radius: <span id="radV">4</span> px</label><input id="rad" type="range" min="0" max="32" value="4"></div>
+<div class="control"><label>Strip padding: <span id="padV">18</span> px</label><input id="pad" type="range" min="4" max="44" value="18"></div>
+<div class="control"><label>Photo height: <span id="htV">170</span> px</label><input id="ht" type="range" min="90" max="300" value="170"></div>
 </div>
 
 <div class="group">
-  <div class="group-title">05 · Photo Filters</div>
-  <select id="filter">
-    <option value="original">Original</option>
-    <option value="soft">Soft Pink</option>
-    <option value="warm">Warm Cream</option>
-    <option value="vintage">Vintage Film</option>
-    <option value="dreamy">Dreamy</option>
-    <option value="bw">Black & White</option>
-  </select>
+<h2>05 · Photo filter</h2>
+<select id="filter">
+<option value="none">Original</option>
+<option value="soft">Soft Pink</option>
+<option value="warm">Warm Cream</option>
+<option value="vintage">Vintage Film</option>
+<option value="dreamy">Dreamy</option>
+<option value="bw">Black & White</option>
+</select>
 </div>
 
 <div class="group">
-  <div class="group-title">06 · Footer</div>
-
-  <label>Title / Message</label>
-  <input type="text" id="footerInput" value="Our Little Moments">
-
-  <label>Date</label>
-  <input type="text" id="dateInput" value="SPECIAL MEMORIES ♡">
-
-  <label>Font Style</label>
-  <select id="font">
-    <option value="Pacifico">Pacifico</option>
-    <option value="Playfair Display">Playfair Display</option>
-    <option value="DM Sans">DM Sans</option>
-  </select>
-
-  <label>Font Size</label>
-  <input type="range" id="fontSize" min="10" max="35" value="19">
+<h2>06 · Stickers</h2>
+<div class="row" id="stickers">
+<button data-s="🎀">🎀</button>
+<button data-s="♡">♡</button>
+<button data-s="🌷">🌷</button>
+<button data-s="🦋">🦋</button>
+<button data-s="🍒">🍒</button>
+<button data-s="✨">✨</button>
+<button data-s="💗">💗</button>
+<button data-s="🌸">🌸</button>
+</div>
+<div class="row" style="margin-top:7px">
+<button id="smaller">− Smaller</button>
+<button id="bigger">＋ Bigger</button>
+<button id="delSticker">Delete</button>
+<button id="clearStickers">Clear</button>
+</div>
+<p class="hint">Tap a sticker, then drag it around the strip.</p>
 </div>
 
-<div class="btn-row">
-  <button class="btn-primary" id="download">Download PNG ♡</button>
-  <button class="btn-danger" id="reset">Reset</button>
+<div class="group">
+<h2>07 · Frame overlay</h2>
+<label class="btn" for="frame">＋ Upload PNG / JPG frame</label>
+<input id="frame" type="file" accept="image/png,image/jpeg">
+<button id="removeFrame">Remove frame</button>
+<p class="hint">Upload gambar apa saja (PNG/JPG). Gambar otomatis jadi lapisan dekoratif di setiap slot; foto diletakkan di atasnya, jadi tidak perlu template transparan.</p>
 </div>
-</aside>
 
-<section class="preview-area">
-  <div class="preview-heading">
-    <h2>Your Lovely Photobox</h2>
-    <p>Every picture tells a little story ♡</p>
-  </div>
+<div class="group">
+<h2>08 · Footer</h2>
+<div class="control"><label>Title</label><input id="footerTitle" type="text" value="sweet memories ♡" maxlength="45"></div>
+<div class="control"><label>Small text / subtitle</label><input id="footerSubtitle" type="text" value="a little moment to remember" maxlength="55"></div>
+<div class="control"><label>Date (optional)</label><input id="footerDate" type="date"><span class="hint">Tanggal tetap bisa dipilih, diubah, atau dikosongkan.</span></div>
+<div class="control">
+<label>Font</label>
+<select id="font">
+<option>Pacifico</option>
+<option>Great Vibes</option>
+<option>Caveat</option>
+<option>Playfair Display</option>
+<option>Cormorant Garamond</option>
+<option>Lora</option>
+<option>Poppins</option>
+<option>DM Sans</option>
+</select>
+</div>
+<div class="control"><label>Title size: <span id="titleSizeV">20</span> px</label><input id="titleSize" type="range" min="12" max="42" value="20"></div>
+<div class="control"><label>Small text size: <span id="smallSizeV">10</span> px</label><input id="smallSize" type="range" min="8" max="20" value="10"></div>
+<div class="control"><label>Letter spacing: <span id="letterV">1</span> px</label><input id="letter" type="range" min="0" max="5" value="1" step="0.5"></div>
+<div class="control"><label>Small text color</label><input id="smallInk" type="color" value="#b48a9b"></div>
+</div>
 
-  <div id="photobox">
-    <div id="photos"></div>
-
-    <div class="footer">
-      <div id="footerTitle">Our Little Moments</div>
-      <div id="footerDate">SPECIAL MEMORIES ♡</div>
-    </div>
-
-    <img id="frameOverlay" alt="">
-  </div>
-
-  <div class="note">Tambahkan sticker, lalu geser posisinya di dalam frame ♡</div>
+<div class="row">
+<button class="primary" id="download">↓ Download PNG</button>
+<button id="reset">Reset all</button>
+</div>
 </section>
 
+<section class="preview">
+<div class="previewhead">
+<h2>Your photobooth preview ♡</h2>
+<span class="hint">Live preview</span>
+</div>
+<div class="wrap">
+<div id="strip">
+<div id="grid"></div>
+<div id="stickerLayer"></div>
+<div class="footer">
+<div class="title" id="title">sweet memories ♡</div>
+<div class="subtitle" id="subtitle">a little moment to remember</div>
+<div class="date" id="date"></div>
 </div>
 </div>
+</div>
+</section>
+</main>
+
+<div id="camera">
+<div class="camBox">
+<h2>Take a little picture ♡</h2>
+<video id="video" autoplay playsinline></video>
+<div id="count"></div>
+<button class="primary" id="capture">Capture</button>
+<button id="closeCam">Close</button>
+<p class="hint">Camera needs permission and HTTPS or localhost.</p>
+</div>
+</div>
+<div id="toast"></div>
 
 <script>
-const $ = id => document.getElementById(id);
-
-const box = $("photobox");
-const photosArea = $("photos");
-
-let photos = [];
-let cameraStream = null;
-let stickers = [];
-let selectedSticker = null;
-
-const filters = {
-  original: "none",
-  soft: "saturate(0.8) sepia(0.12) brightness(1.08)",
-  warm: "sepia(0.2) saturate(0.9) brightness(1.05)",
-  vintage: "sepia(0.3) contrast(0.9) saturate(0.75)",
-  dreamy: "brightness(1.15) saturate(0.8) blur(0.2px)",
-  bw: "grayscale(1)"
+(()=>{
+const $=id=>document.getElementById(id);
+const cfg={1:[1,1,.72,360],2:[2,1,.78,420],3:[1,3,1.33,360],4:[2,2,.95,420],6:[2,3,.85,420]};
+const palettes={
+coquette:['#fff0f5','#e8b9ca','#a86682'],
+sweet:['#ffe5ee','#efabc5','#b85e83'],
+lavender:['#f1eaff','#cbb9e9','#8069a7'],
+cream:['#fff4df','#e6cfaa','#967b52'],
+cherry:['#fff0ef','#df9a9e','#a94f5c'],
+vintage:['#f1e5d6','#bda58b','#78634f']
+};
+let n=1,imgs=[],decos=[],chosen=-1,frame=null,stream=null;
+const say=t=>{
+ $('toast').textContent=t;
+ $('toast').classList.add('show');
+ setTimeout(()=>$('toast').classList.remove('show'),2000);
+};
+$('footerDate').value=new Date().toISOString().slice(0,10);
+const filters={
+none:'none',
+soft:'saturate(1.08) sepia(.08) hue-rotate(315deg) brightness(1.04)',
+warm:'sepia(.22) saturate(.9) brightness(1.04)',
+vintage:'sepia(.35) contrast(.92) saturate(.78)',
+dreamy:'saturate(.85) brightness(1.13)',
+bw:'grayscale(1)'
 };
 
-// CONFIGURASI GRID OTOMATIS
-const layouts = {
-  1: { width: 300, columns: 1, rows: 1, ratio: 0.75 },
-  2: { width: 340, columns: 2, rows: 1, ratio: 0.85 },
-  3: { width: 300, columns: 1, rows: 3, ratio: 1.5 },
-  4: { width: 340, columns: 2, rows: 2, ratio: 1.1 },
-  6: { width: 360, columns: 3, rows: 2, ratio: 1.05 }
+function drawStickers(){
+ const layer=$('stickerLayer');
+ layer.innerHTML='';
+ decos.forEach((s,i)=>{
+  const e=document.createElement('div');
+  e.className='sticker'+(chosen===i?' sel':'');
+  e.textContent=s.char;
+  e.style.left=s.x+'%';
+  e.style.top=s.y+'%';
+  e.style.fontSize=s.size+'px';
+  e.style.transform='translate3d(0,0,0)';
+  e.addEventListener('pointerdown',ev=>{
+   ev.preventDefault();
+   ev.stopPropagation();
+   chosen=i;
+   layer.querySelectorAll('.sticker').forEach((node,index)=>node.classList.toggle('sel',index===i));
+   e.setPointerCapture?.(ev.pointerId);
+   const stripRect=$('strip').getBoundingClientRect();
+   const startX=ev.clientX,startY=ev.clientY;
+   const startLeft=s.x,startTop=s.y;
+   let raf=0,latestX=ev.clientX,latestY=ev.clientY;
+   const paint=()=>{
+    raf=0;
+    const dx=(latestX-startX)/stripRect.width*100;
+    const dy=(latestY-startY)/stripRect.height*100;
+    const x=Math.max(0,Math.min(96,startLeft+dx));
+    const y=Math.max(0,Math.min(96,startTop+dy));
+    s.x=x;s.y=y;
+    e.style.left=x+'%';e.style.top=y+'%';
+   };
+   const move=event=>{
+    latestX=event.clientX;latestY=event.clientY;
+    if(!raf)raf=requestAnimationFrame(paint);
+   };
+   const finish=()=>{
+    if(raf){cancelAnimationFrame(raf);paint();}
+    e.removeEventListener('pointermove',move);
+    e.removeEventListener('pointerup',finish);
+    e.removeEventListener('pointercancel',finish);
+    e.removeEventListener('lostpointercapture',finish);
+   };
+   e.addEventListener('pointermove',move);
+   e.addEventListener('pointerup',finish);
+   e.addEventListener('pointercancel',finish);
+   e.addEventListener('lostpointercapture',finish);
+  });
+  layer.append(e);
+ });
+}
+
+function render(){
+ const [cols,rows,ratio,width]=cfg[n];
+ const grid=$('grid'),strip=$('strip');
+ const gap=+$('gap').value;
+ const pad=+$('pad').value;
+ const border=+$('bw').value;
+ const photoBorder=$('photoOutline').checked?+$('photoBw').value:0;
+
+ grid.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;
+ grid.style.gap=gap+'px';
+ grid.innerHTML='';
+
+ const contentWidth=width-(2*pad)-(2*border);
+ const cellWidth=(contentWidth-gap*(cols-1))/cols;
+
+ for(let i=0;i<n;i++){
+  let cell=document.createElement('div');
+  cell.className='cell';
+  let h=n===3?cellWidth/1.33:+$('ht').value;
+  cell.style.height=Math.max(90,h)+'px';
+  cell.style.borderRadius=$('rad').value+'px';
+  cell.style.border=photoBorder?`${photoBorder}px solid ${$('edge').value}`:'0';
+
+  // Custom image becomes the background layer of each photo slot.
+  if(frame){
+   let art=document.createElement('img');
+   art.className='frameArt';
+   art.src=frame;
+   cell.append(art);
+  }
+
+  // The user's photo sits above the custom image with a small inset.
+  if(imgs[i]){
+   let im=new Image();
+   im.className=frame?'photoContent':'';
+   im.src=imgs[i];
+   im.style.filter=filters[$('filter').value];
+   cell.append(im);
+  }else{
+   let e=document.createElement('div');
+   e.className=frame?'empty frameEmpty':'empty';
+   e.textContent=`♡ Photo ${i+1}`;
+   cell.append(e);
+  }
+  grid.append(cell);
+ }
+
+ strip.style.width=`min(100%,${width}px)`;
+ strip.style.padding=pad+'px';
+ strip.style.background=$('bg').value;
+ strip.style.border=border?`${border}px solid ${$('edge').value}`:'0';
+
+ $('title').textContent=$('footerTitle').value;
+ $('title').style.color=$('ink').value;
+ $('title').style.fontFamily=`"${$('font').value}"`;
+ $('title').style.fontSize=$('titleSize').value+'px';
+
+ $('subtitle').textContent=$('footerSubtitle').value;
+ $('subtitle').style.fontSize=$('smallSize').value+'px';
+ $('subtitle').style.color=$('smallInk').value;
+
+ $('date').textContent=$('footerDate').value
+  ?new Date($('footerDate').value+'T00:00:00').toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'})
+  :'';
+ $('date').style.fontSize=$('smallSize').value+'px';
+ $('date').style.color=$('smallInk').value;
+ $('date').style.letterSpacing=$('letter').value+'px';
+
+ $('countPhotos').textContent=`${imgs.length}/6 photos selected`;
+ $('layouts').querySelectorAll('button').forEach(b=>b.classList.toggle('primary',+b.dataset.n===n));
+
+ [['bw','bwV'],['photoBw','photoBwv'],['gap','gapV'],['rad','radV'],['pad','padV'],['ht','htV'],['titleSize','titleSizeV'],['smallSize','smallSizeV'],['letter','letterV']].forEach(([a,b])=>$(b).textContent=$(a).value);
+ drawStickers();
+}
+
+$('photos').onchange=e=>{
+ [...e.target.files].filter(f=>f.type.startsWith('image/')).forEach(f=>{
+  if(imgs.length>=6){say('Maksimal 6 foto ♡');return}
+  let r=new FileReader();
+  r.onload=x=>{imgs.push(x.target.result);render()};
+  r.readAsDataURL(f);
+ });
+ e.target.value='';
+};
+$('clearPhotos').onclick=()=>{imgs=[];render()};
+$('layouts').onclick=e=>{let b=e.target.closest('[data-n]');if(b){n=+b.dataset.n;render()}};
+$('themes').onclick=e=>{let b=e.target.closest('[data-theme]');if(b){[$('bg').value,$('edge').value,$('ink').value]=palettes[b.dataset.theme];render()}};
+$('random').onclick=()=>{
+ let p=Object.values(palettes)[Math.floor(Math.random()*6)];
+ [$('bg').value,$('edge').value,$('ink').value]=p;
+ render();
 };
 
-// MENGHITUNG UKURAN FOTO
-function getPhotoDimensions() {
-  const count = Number($("layout").value);
-  const config = layouts[count];
+['bg','edge','ink','bw','photoBw','photoOutline','gap','rad','pad','ht','filter','footerTitle','footerSubtitle','footerDate','font','titleSize','smallSize','letter','smallInk'].forEach(id=>$(id).addEventListener('input',render));
 
-  const padding = Number($("padding").value);
-  const gap = Number($("photoGap").value);
-  const multiplier = Number($("photoHeight").value) / 120;
+$('stickers').onclick=e=>{
+ let b=e.target.closest('[data-s]');
+ if(b){decos.push({char:b.dataset.s,x:42,y:40,size:32});chosen=decos.length-1;drawStickers()}
+};
+$('bigger').onclick=()=>{if(chosen>=0){decos[chosen].size=Math.min(100,decos[chosen].size+6);drawStickers()}};
+$('smaller').onclick=()=>{if(chosen>=0){decos[chosen].size=Math.max(12,decos[chosen].size-6);drawStickers()}};
+$('delSticker').onclick=()=>{if(chosen>=0){decos.splice(chosen,1);chosen=-1;drawStickers()}};
+$('clearStickers').onclick=()=>{decos=[];chosen=-1;drawStickers()};
 
-  const availableWidth = config.width - (padding * 2);
-  const gapTotal = (config.columns - 1) * gap;
-
-  const photoWidth =
-    (availableWidth - gapTotal) / config.columns;
-
-  const photoHeight =
-    (photoWidth / config.ratio) * multiplier;
-
-  return { config, photoWidth, photoHeight };
-}
-
-// RENDER FOTO
-function renderPhotos() {
-  const count = Number($("layout").value);
-  const { config, photoHeight } = getPhotoDimensions();
-
-  photosArea.innerHTML = "";
-
-  box.style.width = config.width + "px";
-  box.style.height = "auto";
-  box.style.minHeight = "0";
-
-  photosArea.style.display = "grid";
-  photosArea.style.gridTemplateColumns =
-    `repeat(${config.columns}, minmax(0, 1fr))`;
-
-  photosArea.style.gridTemplateRows =
-    `repeat(${config.rows}, auto)`;
-
-  photosArea.style.gap = $("photoGap").value + "px";
-
-  for (let i = 0; i < count; i++) {
-    const slot = document.createElement("div");
-    slot.className = "photo-slot";
-
-    slot.style.height = photoHeight + "px";
-    slot.style.borderRadius = $("photoRadius").value + "px";
-
-    if (photos[i]) {
-      const img = document.createElement("img");
-      img.src = photos[i];
-      img.style.filter = filters[$("filter").value];
-      slot.appendChild(img);
-    } else {
-      const empty = document.createElement("div");
-      empty.className = "empty";
-      empty.innerHTML = "<span>♡</span> Photo " + (i + 1);
-      slot.appendChild(empty);
-    }
-
-    photosArea.appendChild(slot);
-  }
-
-  updateDesign();
-}
-
-// UPDATE DESAIN
-function updateDesign() {
-  const { config, photoHeight } = getPhotoDimensions();
-
-  box.style.width = config.width + "px";
-  box.style.background = $("bgColor").value;
-  box.style.borderColor = $("borderColor").value;
-  box.style.borderWidth = $("borderSize").value + "px";
-  box.style.padding = $("padding").value + "px";
-
-  photosArea.style.gridTemplateColumns =
-    `repeat(${config.columns}, minmax(0, 1fr))`;
-
-  photosArea.style.gridTemplateRows =
-    `repeat(${config.rows}, auto)`;
-
-  photosArea.style.gap = $("photoGap").value + "px";
-
-  document.querySelectorAll(".photo-slot").forEach(slot => {
-    slot.style.height = photoHeight + "px";
-    slot.style.borderRadius = $("photoRadius").value + "px";
-  });
-
-  $("footerTitle").textContent = $("footerInput").value;
-  $("footerDate").textContent = $("dateInput").value;
-
-  $("footerTitle").style.color = $("textColor").value;
-  $("footerDate").style.color = $("textColor").value;
-  $("footerTitle").style.fontFamily = `"${$("font").value}", cursive`;
-  $("footerTitle").style.fontSize = $("fontSize").value + "px";
-
-  document.querySelectorAll(".photo-slot img").forEach(img => {
-    img.style.filter = filters[$("filter").value];
-  });
-
-  document.querySelectorAll(".decor").forEach(sticker => {
-    sticker.style.fontSize = $("stickerSize").value + "px";
-  });
-}
-
-// BACA FILE
-function readFile(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = e => resolve(e.target.result);
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
-}
-
-// UPLOAD FOTO
-$("photoUpload").addEventListener("change", async e => {
-  const files = [...e.target.files].filter(file =>
-    file.type.startsWith("image/")
-  ).slice(0, 6);
-
-  photos = await Promise.all(files.map(readFile));
-  renderPhotos();
-});
-
-$("layout").addEventListener("change", renderPhotos);
-
-// UPDATE INPUT
-[
-  "bgColor", "borderColor", "textColor",
-  "borderSize", "photoGap", "photoRadius",
-  "padding", "photoHeight", "footerInput",
-  "dateInput", "font", "fontSize", "filter"
-].forEach(id => {
-  $(id).addEventListener("input", updateDesign);
-  $(id).addEventListener("change", updateDesign);
-});
-
-// TEMPLATE
-const themes = {
-  coquette: ["#ffffff", "#f3d6e2", "#c47c99"],
-  sweet: ["#fff0f5", "#f5bfd3", "#c66f91"],
-  lavender: ["#faf5ff", "#d8c6f0", "#9774b8"],
-  cream: ["#fffaf0", "#ead9bb", "#ad8d60"],
-  cherry: ["#fff5f5", "#e8b5b5", "#b94c5a"],
-  vintage: ["#f4eee4", "#c9b69b", "#8e7863"]
+// Custom frame: load any PNG/JPG and use it as the decorative layer for every slot.
+$('frame').onchange=e=>{
+ let f=e.target.files[0];
+ if(f){
+  if(frame)URL.revokeObjectURL(frame);
+  frame=URL.createObjectURL(f);
+  render();
+ }
+};
+$('removeFrame').onclick=()=>{
+ if(frame)URL.revokeObjectURL(frame);
+ frame=null;
+ $('frame').value='';
+ render();
 };
 
-function setTheme(name) {
-  const colors = themes[name];
-  if (!colors) return;
+const load=src=>new Promise((ok,no)=>{
+ let im=new Image();
+ im.onload=()=>ok(im);
+ im.onerror=no;
+ im.src=src;
+});
 
-  $("bgColor").value = colors[0];
-  $("borderColor").value = colors[1];
-  $("textColor").value = colors[2];
+$('download').onclick=async()=>{
+ try{
+  let strip=$('strip');
+  let r=strip.getBoundingClientRect();
+  let c=document.createElement('canvas'),scaleFactor=3;
+  c.width=r.width*scaleFactor;
+  c.height=r.height*scaleFactor;
+  let x=c.getContext('2d');
+  x.scale(scaleFactor,scaleFactor);
+  x.fillStyle=$('bg').value;
+  x.fillRect(0,0,r.width,r.height);
 
-  updateDesign();
-}
+  let bw=+$('bw').value;
+  if(bw){
+   x.strokeStyle=$('edge').value;
+   x.lineWidth=bw;
+   x.strokeRect(bw/2,bw/2,r.width-bw,r.height-bw);
+  }
 
-document.querySelectorAll(".template").forEach(button => {
-  button.addEventListener("click", () => {
-    setTheme(button.dataset.theme);
+  for(let i=0;i<$('grid').children.length;i++){
+   let el=$('grid').children[i];
+   let q=el.getBoundingClientRect();
+   let px=q.left-r.left,py=q.top-r.top,w=q.width,h=q.height;
+
+   x.save();
+   x.beginPath();
+   x.roundRect(px,py,w,h,+$('rad').value);
+   x.clip();
+
+   // Draw uploaded frame image as the base layer in each slot.
+   if(frame){
+    let art=await load(frame);
+    x.drawImage(art,px,py,w,h);
+   }
+
+   // Draw photo above the frame image with the same inset as the preview.
+   if(imgs[i]){
+    let im=await load(imgs[i]);
+    let inset=frame?Math.min(w,h)*.07:0;
+    let iwBox=w-2*inset,ihBox=h-2*inset;
+    let coverScale=Math.max(iwBox/im.width,ihBox/im.height);
+    let iw=im.width*coverScale,ih=im.height*coverScale;
+    x.filter=filters[$('filter').value];
+    x.drawImage(im,px+inset+(iwBox-iw)/2,py+inset+(ihBox-ih)/2,iw,ih);
+   }else{
+    x.fillStyle='#fff8fa';
+    let inset=frame?Math.min(w,h)*.07:0;
+    x.fillRect(px+inset,py+inset,w-2*inset,h-2*inset);
+   }
+   x.restore();
+
+   if($('photoOutline').checked&&+$('photoBw').value>0){
+    x.save();
+    x.beginPath();
+    x.roundRect(px,py,w,h,+$('rad').value);
+    x.strokeStyle=$('edge').value;
+    x.lineWidth=+$('photoBw').value;
+    x.stroke();
+    x.restore();
+   }
+  }
+
+  x.filter='none';
+  decos.forEach(d=>{
+   x.font=`${d.size}px sans-serif`;
+   x.fillText(d.char,r.width*d.x/100,r.height*d.y/100+d.size*.8);
   });
-});
 
-$("randomTheme").addEventListener("click", () => {
-  const names = Object.keys(themes);
-  setTheme(names[Math.floor(Math.random() * names.length)]);
-});
+  let titleR=$('title').getBoundingClientRect();
+  let ty=titleR.top-r.top+titleR.height*.7;
+  x.textAlign='center';
+  x.fillStyle=$('ink').value;
+  x.font=`${$('titleSize').value}px "${$('font').value}"`;
+  x.fillText($('footerTitle').value,r.width/2,ty,r.width-20);
 
-// CUSTOM FRAME
-$("frameUpload").addEventListener("change", async e => {
-  const file = e.target.files[0];
-  if (!file) return;
+  let smallY=ty+Math.max(16,+$('titleSize').value*.9);
+  x.font=`${$('smallSize').value}px "DM Sans"`;
+  x.fillStyle=$('smallInk').value;
 
-  $("frameOverlay").src = await readFile(file);
-});
-
-$("removeFrame").addEventListener("click", () => {
-  $("frameOverlay").removeAttribute("src");
-  $("frameUpload").value = "";
-});
-
-// STICKER
-$("stickerCollection").addEventListener("click", e => {
-  if (!e.target.classList.contains("sticker-option")) return;
-  addSticker(e.target.textContent);
-});
-
-function addSticker(symbol) {
-  const sticker = document.createElement("div");
-  sticker.className = "decor";
-  sticker.textContent = symbol;
-  sticker.style.left = "15px";
-  sticker.style.top = "15px";
-  sticker.style.fontSize = $("stickerSize").value + "px";
-
-  box.appendChild(sticker);
-  stickers.push(sticker);
-
-  sticker.addEventListener("pointerdown", e => {
-    selectSticker(sticker);
-    makeDraggable(e, sticker);
-  });
-
-  selectSticker(sticker);
-}
-
-function selectSticker(sticker) {
-  if (selectedSticker) {
-    selectedSticker.classList.remove("selected");
+  if($('footerSubtitle').value){
+   x.fillText($('footerSubtitle').value,r.width/2,smallY,r.width-20);
+   smallY+=+$('smallSize').value+5;
+  }
+  if($('date').textContent){
+   x.fillText($('date').textContent,r.width/2,smallY,r.width-20);
   }
 
-  selectedSticker = sticker;
-  sticker.classList.add("selected");
+  let a=document.createElement('a');
+  a.download='lovey-studio-photobooth.png';
+  a.href=c.toDataURL('image/png');
+  a.click();
+  say('PNG berhasil disimpan ♡');
+ }catch(e){
+  console.error(e);
+  say('Export gagal, coba browser terbaru');
+ }
+};
+
+$('reset').onclick=()=>{
+ imgs=[];decos=[];chosen=-1;n=1;
+ [$('bg').value,$('edge').value,$('ink').value]=palettes.coquette;
+ [['bw',0],['photoBw',2],['gap',10],['rad',4],['pad',18],['ht',170]].forEach(([id,v])=>$(id).value=v);
+ $('photoOutline').checked=true;
+ $('filter').value='none';
+ $('footerTitle').value='sweet memories ♡';
+ $('footerSubtitle').value='a little moment to remember';
+ $('titleSize').value=20;
+ $('smallSize').value=10;
+ $('letter').value=1;
+ $('smallInk').value='#b48a9b';
+ $('footerDate').value=new Date().toISOString().slice(0,10);
+ $('font').value='Pacifico';
+ $('removeFrame').click();
+ render();
+};
+
+$('openCam').onclick=async()=>{
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
+  $('video').srcObject=stream;
+  $('camera').classList.add('open');
+ }catch(e){
+  say('Izinkan kamera dan gunakan HTTPS atau localhost');
+ }
+};
+function close(){
+ if(stream)stream.getTracks().forEach(t=>t.stop());
+ stream=null;
+ $('video').srcObject=null;
+ $('camera').classList.remove('open');
+ $('count').textContent='';
 }
-
-function makeDraggable(e, sticker) {
-  e.preventDefault();
-
-  const startX = e.clientX;
-  const startY = e.clientY;
-  const initialLeft = parseFloat(sticker.style.left);
-  const initialTop = parseFloat(sticker.style.top);
-
-  function move(ev) {
-    const left = Math.max(
-      0,
-      Math.min(
-        box.clientWidth - sticker.offsetWidth,
-        initialLeft + ev.clientX - startX
-      )
-    );
-
-    const top = Math.max(
-      0,
-      Math.min(
-        box.clientHeight - sticker.offsetHeight,
-        initialTop + ev.clientY - startY
-      )
-    );
-
-    sticker.style.left = left + "px";
-    sticker.style.top = top + "px";
-  }
-
-  function stop() {
-    window.removeEventListener("pointermove", move);
-    window.removeEventListener("pointerup", stop);
-  }
-
-  window.addEventListener("pointermove", move);
-  window.addEventListener("pointerup", stop);
-}
-
-$("deleteSticker").addEventListener("click", () => {
-  if (!selectedSticker) return;
-
-  stickers = stickers.filter(s => s !== selectedSticker);
-  selectedSticker.remove();
-  selectedSticker = null;
-});
-
-$("clearStickers").addEventListener("click", () => {
-  stickers.forEach(s => s.remove());
-  stickers = [];
-  selectedSticker = null;
-});
-
-$("stickerSize").addEventListener("input", updateDesign);
-
-// CAMERA
-$("cameraOpen").addEventListener("click", async () => {
-  try {
-    cameraStream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: "user" },
-      audio: false
-    });
-
-    $("camera").srcObject = cameraStream;
-    $("cameraBox").classList.add("active");
-  } catch (error) {
-    alert("Kamera tidak dapat dibuka. Periksa izin kamera browser.");
-  }
-});
-
-$("capture").addEventListener("click", async () => {
-  if (!cameraStream) return;
-
-  if (photos.length >= 6) {
-    alert("Maksimal 6 foto.");
-    return;
-  }
-
-  const video = $("camera");
-  const countdown = $("countdownText");
-
-  for (let i = 3; i > 0; i--) {
-    countdown.textContent = i;
-    await new Promise(resolve => setTimeout(resolve, 1000));
-  }
-
-  countdown.textContent = "♡";
-
-  const canvas = document.createElement("canvas");
-  canvas.width = video.videoWidth;
-  canvas.height = video.videoHeight;
-
-  const ctx = canvas.getContext("2d");
-  ctx.translate(canvas.width, 0);
-  ctx.scale(-1, 1);
-  ctx.drawImage(video, 0, 0);
-
-  photos.push(canvas.toDataURL("image/png"));
-  renderPhotos();
-
-  countdown.textContent = "";
-});
-
-$("stopCamera").addEventListener("click", stopCamera);
-
-function stopCamera() {
-  if (cameraStream) {
-    cameraStream.getTracks().forEach(track => track.stop());
-    cameraStream = null;
-  }
-
-  $("camera").srcObject = null;
-  $("cameraBox").classList.remove("active");
-}
-
-$("clearPhotos").addEventListener("click", () => {
-  photos = [];
-  $("photoUpload").value = "";
-  renderPhotos();
-});
-
-// DOWNLOAD PNG
-function loadImage(src) {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => resolve(img);
-    img.onerror = reject;
-    img.src = src;
-  });
-}
-
-function roundedPath(ctx, x, y, w, h, radius) {
-  ctx.beginPath();
-  ctx.roundRect(x, y, w, h, radius);
-}
-
-function drawCrop(ctx, img, x, y, w, h, radius, filter) {
-  const scale = Math.max(w / img.width, h / img.height);
-  const sw = w / scale;
-  const sh = h / scale;
-  const sx = (img.width - sw) / 2;
-  const sy = (img.height - sh) / 2;
-
-  ctx.save();
-  roundedPath(ctx, x, y, w, h, radius);
-  ctx.clip();
-  ctx.filter = filter;
-  ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
-  ctx.restore();
-}
-
-$("download").addEventListener("click", downloadImage);
-
-async function downloadImage() {
-  try {
-    await document.fonts.ready;
-
-    const scale = 3;
-    const rect = box.getBoundingClientRect();
-
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.round(rect.width * scale);
-    canvas.height = Math.round(rect.height * scale);
-
-    const ctx = canvas.getContext("2d");
-    ctx.scale(scale, scale);
-
-    const boxStyle = getComputedStyle(box);
-
-    ctx.fillStyle = boxStyle.backgroundColor;
-    ctx.fillRect(0, 0, rect.width, rect.height);
-
-    const borderWidth = parseFloat(boxStyle.borderWidth);
-
-    if (borderWidth > 0) {
-      ctx.strokeStyle = boxStyle.borderColor;
-      ctx.lineWidth = borderWidth;
-      ctx.strokeRect(
-        borderWidth / 2,
-        borderWidth / 2,
-        rect.width - borderWidth,
-        rect.height - borderWidth
-      );
-    }
-
-    const slots = [...document.querySelectorAll(".photo-slot")];
-
-    for (let i = 0; i < slots.length; i++) {
-      if (!photos[i]) continue;
-
-      const slotRect = slots[i].getBoundingClientRect();
-      const img = await loadImage(photos[i]);
-
-      const x = slotRect.left - rect.left;
-      const y = slotRect.top - rect.top;
-
-      drawCrop(
-        ctx,
-        img,
-        x,
-        y,
-        slotRect.width,
-        slotRect.height,
-        parseFloat($("photoRadius").value),
-        filters[$("filter").value]
-      );
-    }
-
-    // FOOTER
-    const titleRect = $("footerTitle").getBoundingClientRect();
-    const dateRect = $("footerDate").getBoundingClientRect();
-
-    const titleStyle = getComputedStyle($("footerTitle"));
-    const dateStyle = getComputedStyle($("footerDate"));
-
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillStyle = $("textColor").value;
-
-    ctx.font = `${titleStyle.fontSize} ${titleStyle.fontFamily}`;
-    ctx.fillText(
-      $("footerTitle").textContent,
-      rect.width / 2,
-      titleRect.top - rect.top + titleRect.height / 2
-    );
-
-    ctx.font = `${dateStyle.fontSize} ${dateStyle.fontFamily}`;
-    ctx.fillText(
-      $("footerDate").textContent,
-      rect.width / 2,
-      dateRect.top - rect.top + dateRect.height / 2
-    );
-
-    // CUSTOM FRAME
-    if ($("frameOverlay").src) {
-      const frame = await loadImage($("frameOverlay").src);
-      ctx.drawImage(frame, 0, 0, rect.width, rect.height);
-    }
-
-    // STICKERS
-    for (const sticker of stickers) {
-      const style = getComputedStyle(sticker);
-
-      const x = parseFloat(sticker.style.left);
-      const y = parseFloat(sticker.style.top);
-
-      ctx.font = `${style.fontSize} sans-serif`;
-      ctx.textAlign = "left";
-      ctx.textBaseline = "top";
-      ctx.fillStyle = "#000";
-      ctx.fillText(sticker.textContent, x, y);
-    }
-
-    const link = document.createElement("a");
-    link.download = "lovey-studio.png";
-    link.href = canvas.toDataURL("image/png");
-    link.click();
-
-  } catch (error) {
-    console.error(error);
-    alert("Gagal membuat gambar. Coba ulangi.");
-  }
-}
-
-// RESET
-$("reset").addEventListener("click", () => {
-  stopCamera();
-
-  photos = [];
-  stickers.forEach(s => s.remove());
-  stickers = [];
-  selectedSticker = null;
-
-  $("photoUpload").value = "";
-  $("frameUpload").value = "";
-  $("frameOverlay").removeAttribute("src");
-
-  $("layout").value = "4";
-  $("photoHeight").value = 120;
-  $("photoGap").value = 10;
-  $("photoRadius").value = 5;
-  $("bgColor").value = "#ffffff";
-  $("borderColor").value = "#f3d6e2";
-  $("textColor").value = "#c47c99";
-  $("borderSize").value = 7;
-  $("padding").value = 20;
-  $("filter").value = "original";
-  $("footerInput").value = "Our Little Moments";
-  $("dateInput").value = "SPECIAL MEMORIES ♡";
-  $("font").value = "Pacifico";
-  $("fontSize").value = 19;
-  $("stickerSize").value = 30;
-
-  renderPhotos();
-});
-
-// INITIALIZE
-renderPhotos();
+$('closeCam').onclick=close;
+$('capture').onclick=async()=>{
+ if(!stream)return;
+ for(let i=3;i>0;i--){
+  $('count').textContent=i;
+  await new Promise(r=>setTimeout(r,700));
+ }
+ if(imgs.length>=6){say('Slot foto penuh');return}
+ let v=$('video'),c=document.createElement('canvas');
+ c.width=v.videoWidth;c.height=v.videoHeight;
+ let x=c.getContext('2d');
+ x.translate(c.width,0);x.scale(-1,1);
+ x.drawImage(v,0,0);
+ imgs.push(c.toDataURL('image/jpeg',.92));
+ render();
+ $('count').textContent='♡';
+};
+render();
+})();
 </script>
-
 </body>
 </html>
