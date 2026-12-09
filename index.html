@@ -1,272 +1,44 @@
-
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lovey Studio — Photobooth</title>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Lora:wght@500;600;700&family=Pacifico&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff0f5;--edge:#e8b9ca;--ink:#a86682}
-*{box-sizing:border-box}
-body{margin:0;background:linear-gradient(135deg,#fff7fa,#fceaf1);font-family:"DM Sans",sans-serif;color:#624653}
-header{text-align:center;padding:25px 12px}
-h1{font:40px Pacifico;color:#c47796;margin:0}
-header p{font-size:12px;color:#9d7c89}
-.app{max-width:1180px;margin:auto;padding:10px 16px 35px;display:grid;grid-template-columns:360px 1fr;gap:20px}
-.panel,.preview{background:#fffdfd;border:1px solid #f0dce4;border-radius:20px;padding:17px;box-shadow:0 10px 30px #b8759012}
-.panel{display:flex;flex-direction:column;gap:14px}
-.group{border-bottom:1px solid #f6e8ed;padding-bottom:13px}
-.group:last-child{border:0}
-h2{font:600 15px "Playfair Display";color:#8d5c72;margin:0 0 9px}
-.row{display:flex;gap:7px;flex-wrap:wrap}
-button,.btn,select,input[type=text],input[type=date]{font:inherit}
-button,.btn{border:1px solid #edcbd8;background:#fff5f8;color:#8b5870;border-radius:11px;padding:9px 11px;cursor:pointer;font-size:12px;font-weight:600}
-button:hover,.btn:hover{background:#fce5ed}
-.primary{background:#d98eaa!important;color:white!important}
-.danger{color:#b35e76}
-input[type=file]{display:none}
-.btn{display:inline-flex;align-items:center}
-.control{margin:9px 0}
-.control label{display:block;font-size:11px;color:#8c6b79;font-weight:600;margin-bottom:5px}
-.control input[type=range]{width:100%;accent-color:#d98eaa}
-.control input[type=color]{width:100%;height:30px;border:0;background:none}
-.control input[type=text],.control input[type=date],select{width:100%;padding:8px;border:1px solid #f0dce4;border-radius:9px;background:#fffafb;color:#624653;font-size:12px}
-.hint{font-size:10px;color:#a58b95;line-height:1.5}
-.layouts,.themes{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
-.themes{grid-template-columns:repeat(3,1fr)}
-.layouts button,.themes button{padding:8px 3px}
-.preview{position:sticky;top:12px;min-height:450px}
-.previewhead{display:flex;justify-content:space-between;align-items:center}
-.previewhead h2{margin:0}
-.wrap{display:flex;justify-content:center;overflow:auto;padding:16px 2px}
-#strip{position:relative;width:min(100%,420px);background:var(--bg);padding:18px;display:flex;flex-direction:column;gap:0;box-shadow:0 12px 28px #8c52621c;overflow:hidden}
-#grid{display:grid;gap:10px}
-.cell{overflow:hidden;background:#f5dce5;min-width:0;position:relative}
-.cell .frameArt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:0}
-.cell>img:not(.frameArt){width:100%;height:100%;object-fit:cover;display:block}
-.cell .photoContent{position:absolute;inset:7%;width:86%;height:86%;object-fit:cover;display:block;z-index:1;border-radius:2px}
-.cell .frameEmpty{position:absolute;inset:7%;height:86%;min-height:0;z-index:1}
-.empty{display:grid;place-items:center;height:100%;min-height:100px;color:#b78b9d;border:1px dashed #d9aebf;background:#fff8fa;font-size:12px}
-.footer{text-align:center;padding:13px 4px 3px;position:relative;z-index:2}
-.title{font:20px Pacifico;color:var(--ink);overflow-wrap:anywhere}
-.subtitle{font-size:10px;color:#b48a9b;margin-top:4px;overflow-wrap:anywhere}
-.date{font-size:10px;color:#b48a9b;margin-top:4px;letter-spacing:1px}
-#stickerLayer{position:absolute;inset:0;pointer-events:none}
-.sticker{position:absolute;pointer-events:auto;touch-action:none;cursor:grab;user-select:none;line-height:1;z-index:4;will-change:left,top;transform:translate3d(0,0,0)}
-.sticker:active{cursor:grabbing}
-.sticker.sel{outline:1px dashed #c47796;outline-offset:3px}
-#camera{display:none;position:fixed;inset:0;background:#3d2430aa;z-index:10;align-items:center;justify-content:center;padding:15px}
-#camera.open{display:flex}
-.camBox{background:white;border-radius:18px;padding:15px;width:min(520px,100%);text-align:center}
-.camBox video{width:100%;max-height:60vh;background:#21171c;border-radius:10px}
-#count{font-size:30px;color:#c47796;min-height:40px}
-#toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#704b5c;color:white;padding:9px 15px;border-radius:30px;font-size:12px;opacity:0;transition:.2s}
-#toast.show{opacity:1}
-@media(max-width:820px){
- .app{grid-template-columns:1fr}
- .preview{position:static;grid-row:1}
- .panel{grid-row:2}
-}
-@media(max-width:420px){
- .app{padding:8px}
- .panel,.preview{padding:12px}
- h1{font-size:35px}
-}
-</style>
-</head>
+:root{--bg:#fff0f5;--edge:#e8b9ca;--ink:#a86682}*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#fff7fa,#fceaf1);font-family:"DM Sans",sans-serif;color:#624653}header{text-align:center;padding:25px 12px}h1{font:40px Pacifico;color:#c47796;margin:0}header p{font-size:12px;color:#9d7c89}.app{max-width:1180px;margin:auto;padding:10px 16px 35px;display:grid;grid-template-columns:360px 1fr;gap:20px}.panel,.preview{background:#fffdfd;border:1px solid #f0dce4;border-radius:20px;padding:17px;box-shadow:0 10px 30px #b8759012}.panel{display:flex;flex-direction:column;gap:14px}.group{border-bottom:1px solid #f6e8ed;padding-bottom:13px}.group:last-child{border:0}h2{font:600 15px "Playfair Display";color:#8d5c72;margin:0 0 9px}.row{display:flex;gap:7px;flex-wrap:wrap}button,.btn,select,input[type=text],input[type=date]{font:inherit}button,.btn{border:1px solid #edcbd8;background:#fff5f8;color:#8b5870;border-radius:11px;padding:9px 11px;cursor:pointer;font-size:12px;font-weight:600}button:hover,.btn:hover{background:#fce5ed}.primary{background:#d98eaa!important;color:white!important}.danger{color:#b35e76}input[type=file]{display:none}.btn{display:inline-flex;align-items:center}.control{margin:9px 0}.control label{display:block;font-size:11px;color:#8c6b79;font-weight:600;margin-bottom:5px}.control input[type=range]{width:100%;accent-color:#d98eaa}.control input[type=color]{width:100%;height:30px;border:0;background:none}.control input[type=text],.control input[type=date],select{width:100%;padding:8px;border:1px solid #f0dce4;border-radius:9px;background:#fffafb;color:#624653;font-size:12px}.hint{font-size:10px;color:#a58b95;line-height:1.5}.layouts,.themes{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.themes{grid-template-columns:repeat(3,1fr)}.layouts button,.themes button{padding:8px 3px}.preview{position:sticky;top:12px;min-height:450px}.previewhead{display:flex;justify-content:space-between;align-items:center}.previewhead h2{margin:0}.wrap{display:flex;justify-content:center;overflow:auto;padding:16px 2px}#strip{position:relative;width:min(100%,420px);background:var(--bg);padding:18px;display:flex;flex-direction:column;gap:0;box-shadow:0 12px 28px #8c52621c;overflow:hidden}#grid{display:grid;gap:10px}.cell{overflow:hidden;background:#f5dce5;min-width:0;position:relative}.cell .frameArt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:0}.cell>img:not(.frameArt){width:100%;height:100%;object-fit:cover;display:block}.cell .photoContent{position:absolute;inset:7%;width:86%;height:86%;object-fit:cover;display:block;z-index:1;border-radius:2px}.cell .frameEmpty{position:absolute;inset:7%;height:86%;min-height:0;z-index:1}.empty{display:grid;place-items:center;height:100%;min-height:100px;color:#b78b9d;border:1px dashed #d9aebf;background:#fff8fa;font-size:12px}.footer{text-align:center;padding:13px 4px 3px;position:relative;z-index:2}.title{font:20px Pacifico;color:var(--ink);overflow-wrap:anywhere}.subtitle{font-size:10px;color:#b48a9b;margin-top:4px;overflow-wrap:anywhere}.date{font-size:10px;color:#b48a9b;margin-top:4px;letter-spacing:1px}#stickerLayer{position:absolute;inset:0;pointer-events:none}.sticker{position:absolute;pointer-events:auto;touch-action:none;cursor:grab;user-select:none;line-height:1;z-index:4;will-change:left,top;transform:translate3d(0,0,0)}.sticker:active{cursor:grabbing}.sticker.sel{outline:1px dashed #c47796;outline-offset:3px}#camera{display:none;position:fixed;inset:0;background:#3d2430aa;z-index:10;align-items:center;justify-content:center;padding:15px}#camera.open{display:flex}.camBox{background:white;border-radius:18px;padding:15px;width:min(520px,100%);text-align:center}.camBox video{width:100%;max-height:60vh;background:#21171c;border-radius:10px}#count{font-size:30px;color:#c47796;min-height:40px}#toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#704b5c;color:white;padding:9px 15px;border-radius:30px;font-size:12px;opacity:0;transition:.2s}#toast.show{opacity:1}@media(max-width:820px){.app{grid-template-columns:1fr}.preview{position:static;grid-row:1}.panel{grid-row:2}}@media(max-width:420px){.app{padding:8px}.panel,.preview{padding:12px}h1{font-size:35px}}
+</style></head>
 <body>
-<header>
-<h1>Lovey Studio</h1>
-<p>a little place for your favorite memories ♡</p>
-</header>
-
+<header><h1>Lovey Studio</h1><p>a little place for your favorite memories ♡</p></header>
 <main class="app">
 <section class="panel">
-
-<div class="group">
-<h2>01 · Add your photos</h2>
-<div class="row">
-<label class="btn" for="photos">＋ Upload photos</label>
-<button id="openCam">♡ Open camera</button>
-</div>
-<input id="photos" type="file" accept="image/*" multiple>
-<p class="hint" id="countPhotos">0/6 photos selected</p>
-<button id="clearPhotos">Remove all photos</button>
-</div>
-
-<div class="group">
-<h2>02 · Photo layout</h2>
-<div class="layouts" id="layouts">
-<button data-n="1" class="primary">1</button>
-<button data-n="2">2</button>
-<button data-n="3">3</button>
-<button data-n="4">4</button>
-<button data-n="6">6</button>
-</div>
-<p class="hint">1: single · 2: side by side · 3: one column · 4: 2×2 · 6: 2 columns × 3 rows</p>
-</div>
-
-<div class="group">
-<h2>03 · Themes</h2>
-<div class="themes" id="themes">
-<button data-theme="coquette">Coquette</button>
-<button data-theme="sweet">Sweet Pink</button>
-<button data-theme="lavender">Lavender</button>
-<button data-theme="cream">Cream</button>
-<button data-theme="cherry">Cherry</button>
-<button data-theme="vintage">Vintage</button>
-</div>
-<button id="random" style="margin-top:7px">✧ Random theme</button>
-</div>
-
-<div class="group">
-<h2>04 · Customize strip</h2>
-<div class="control"><label>Background</label><input id="bg" type="color" value="#fff0f5"></div>
-<div class="control"><label>Border color</label><input id="edge" type="color" value="#e8b9ca"></div>
-<div class="control"><label>Text color</label><input id="ink" type="color" value="#a86682"></div>
-<div class="control"><label>Border thickness: <span id="bwV">0</span> px</label><input id="bw" type="range" min="0" max="16" value="0"></div>
-<div class="control">
-<label><input id="photoOutline" type="checkbox" checked style="width:auto;accent-color:#d98eaa;vertical-align:middle"> Show photo outline</label>
-<span class="hint">Garis pinggir setiap foto. Bisa dimatikan kapan saja.</span>
-</div>
-<div class="control"><label>Photo outline thickness: <span id="photoBwv">2</span> px</label><input id="photoBw" type="range" min="0" max="10" value="2"></div>
-<div class="control"><label>Photo gap: <span id="gapV">10</span> px</label><input id="gap" type="range" min="0" max="28" value="10"></div>
-<div class="control"><label>Corner radius: <span id="radV">4</span> px</label><input id="rad" type="range" min="0" max="32" value="4"></div>
-<div class="control"><label>Strip padding: <span id="padV">18</span> px</label><input id="pad" type="range" min="4" max="44" value="18"></div>
-<div class="control"><label>Photo height: <span id="htV">170</span> px</label><input id="ht" type="range" min="90" max="300" value="170"></div>
-</div>
-
-<div class="group">
-<h2>05 · Photo filter</h2>
-<select id="filter">
-<option value="none">Original</option>
-<option value="soft">Soft Pink</option>
-<option value="warm">Warm Cream</option>
-<option value="vintage">Vintage Film</option>
-<option value="dreamy">Dreamy</option>
-<option value="bw">Black & White</option>
-</select>
-</div>
-
-<div class="group">
-<h2>06 · Stickers</h2>
-<div class="row" id="stickers">
-<button data-s="🎀">🎀</button>
-<button data-s="♡">♡</button>
-<button data-s="🌷">🌷</button>
-<button data-s="🦋">🦋</button>
-<button data-s="🍒">🍒</button>
-<button data-s="✨">✨</button>
-<button data-s="💗">💗</button>
-<button data-s="🌸">🌸</button>
-</div>
-<div class="row" style="margin-top:7px">
-<button id="smaller">− Smaller</button>
-<button id="bigger">＋ Bigger</button>
-<button id="delSticker">Delete</button>
-<button id="clearStickers">Clear</button>
-</div>
-<p class="hint">Tap a sticker, then drag it around the strip.</p>
-</div>
-
-<div class="group">
-<h2>07 · Frame overlay</h2>
-<label class="btn" for="frame">＋ Upload PNG / JPG frame</label>
-<input id="frame" type="file" accept="image/png,image/jpeg">
-<button id="removeFrame">Remove frame</button>
-<p class="hint">Upload gambar apa saja (PNG/JPG). Gambar otomatis jadi lapisan dekoratif di setiap slot; foto diletakkan di atasnya, jadi tidak perlu template transparan.</p>
-</div>
-
-<div class="group">
-<h2>08 · Footer</h2>
-<div class="control"><label>Title</label><input id="footerTitle" type="text" value="sweet memories ♡" maxlength="45"></div>
-<div class="control"><label>Small text / subtitle</label><input id="footerSubtitle" type="text" value="a little moment to remember" maxlength="55"></div>
-<div class="control"><label>Date (optional)</label><input id="footerDate" type="date"><span class="hint">Tanggal tetap bisa dipilih, diubah, atau dikosongkan.</span></div>
-<div class="control">
-<label>Font</label>
-<select id="font">
-<option>Pacifico</option>
-<option>Great Vibes</option>
-<option>Caveat</option>
-<option>Playfair Display</option>
-<option>Cormorant Garamond</option>
-<option>Lora</option>
-<option>Poppins</option>
-<option>DM Sans</option>
-</select>
-</div>
-<div class="control"><label>Title size: <span id="titleSizeV">20</span> px</label><input id="titleSize" type="range" min="12" max="42" value="20"></div>
-<div class="control"><label>Small text size: <span id="smallSizeV">10</span> px</label><input id="smallSize" type="range" min="8" max="20" value="10"></div>
-<div class="control"><label>Letter spacing: <span id="letterV">1</span> px</label><input id="letter" type="range" min="0" max="5" value="1" step="0.5"></div>
-<div class="control"><label>Small text color</label><input id="smallInk" type="color" value="#b48a9b"></div>
-</div>
-
-<div class="row">
-<button class="primary" id="download">↓ Download PNG</button>
-<button id="reset">Reset all</button>
-</div>
+<div class="group"><h2>01 · Add your photos</h2><div class="row"><label class="btn" for="photos">＋ Upload photos</label><button id="openCam">♡ Open camera</button></div><input id="photos" type="file" accept="image/*" multiple><p class="hint" id="countPhotos">0/6 photos selected</p><button id="clearPhotos">Remove all photos</button></div>
+<div class="group"><h2>02 · Photo layout</h2><div class="layouts" id="layouts"><button data-n="1" class="primary">1</button><button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button><button data-n="6">6</button></div><p class="hint">1: single · 2: side by side · 3: one column · 4: 2×2 · 6: 2 columns × 3 rows</p></div>
+<div class="group"><h2>03 · Themes</h2><div class="themes" id="themes"><button data-theme="coquette">Coquette</button><button data-theme="sweet">Sweet Pink</button><button data-theme="lavender">Lavender</button><button data-theme="cream">Cream</button><button data-theme="cherry">Cherry</button><button data-theme="vintage">Vintage</button></div><button id="random" style="margin-top:7px">✧ Random theme</button></div>
+<div class="group"><h2>04 · Customize strip</h2>
+<div class="control"><label>Background</label><input id="bg" type="color" value="#fff0f5"></div><div class="control"><label>Border color</label><input id="edge" type="color" value="#e8b9ca"></div><div class="control"><label>Text color</label><input id="ink" type="color" value="#a86682"></div>
+<div class="control"><label>Border thickness: <span id="bwV">0</span> px</label><input id="bw" type="range" min="0" max="16" value="0"></div><div class="control"><label><input id="photoOutline" type="checkbox" checked style="width:auto;accent-color:#d98eaa;vertical-align:middle"> Show photo outline</label><span class="hint">Garis pinggir setiap foto. Bisa dimatikan kapan saja.</span></div><div class="control"><label>Photo outline thickness: <span id="photoBwv">2</span> px</label><input id="photoBw" type="range" min="0" max="10" value="2"></div><div class="control"><label>Photo gap: <span id="gapV">10</span> px</label><input id="gap" type="range" min="0" max="28" value="10"></div><div class="control"><label>Corner radius: <span id="radV">4</span> px</label><input id="rad" type="range" min="0" max="32" value="4"></div><div class="control"><label>Strip padding: <span id="padV">18</span> px</label><input id="pad" type="range" min="4" max="44" value="18"></div><div class="control"><label>Photo height: <span id="htV">170</span> px</label><input id="ht" type="range" min="90" max="300" value="170"></div></div>
+<div class="group"><h2>05 · Photo filter</h2><select id="filter"><option value="none">Original</option><option value="soft">Soft Pink</option><option value="warm">Warm Cream</option><option value="vintage">Vintage Film</option><option value="dreamy">Dreamy</option><option value="bw">Black & White</option></select></div>
+<div class="group"><h2>06 · Stickers</h2><div class="row" id="stickers"><button data-s="🎀">🎀</button><button data-s="♡">♡</button><button data-s="🌷">🌷</button><button data-s="🦋">🦋</button><button data-s="🍒">🍒</button><button data-s="✨">✨</button><button data-s="💗">💗</button><button data-s="🌸">🌸</button></div><div class="row" style="margin-top:7px"><button id="smaller">− Smaller</button><button id="bigger">＋ Bigger</button><button id="delSticker">Delete</button><button id="clearStickers">Clear</button></div><p class="hint">Tap a sticker, then drag it around the strip.</p></div>
+<div class="group"><h2>07 · Frame overlay</h2><label class="btn" for="frame">＋ Upload PNG / JPG frame</label><input id="frame" type="file" accept="image/png,image/jpeg"><button id="removeFrame">Remove frame</button><p class="hint">Upload satu gambar PNG/JPG untuk menjadi latar dekoratif seluruh photostrip, bukan diulang pada setiap slot. Foto tetap berada di atas latar tersebut.</p></div>
+<div class="group"><h2>08 · Footer</h2><div class="control"><label>Title</label><input id="footerTitle" type="text" value="sweet memories ♡" maxlength="45"></div><div class="control"><label>Small text / subtitle</label><input id="footerSubtitle" type="text" value="a little moment to remember" maxlength="55"></div><div class="control"><label>Date (optional)</label><input id="footerDate" type="date"><span class="hint">Tanggal tetap bisa dipilih, diubah, atau dikosongkan.</span></div><div class="control"><label>Font</label><select id="font"><option>Pacifico</option><option>Great Vibes</option><option>Caveat</option><option>Playfair Display</option><option>Cormorant Garamond</option><option>Lora</option><option>Poppins</option><option>DM Sans</option></select></div><div class="control"><label>Title size: <span id="titleSizeV">20</span> px</label><input id="titleSize" type="range" min="12" max="42" value="20"></div><div class="control"><label>Small text size: <span id="smallSizeV">10</span> px</label><input id="smallSize" type="range" min="8" max="20" value="10"></div><div class="control"><label>Letter spacing: <span id="letterV">1</span> px</label><input id="letter" type="range" min="0" max="5" value="1"></div><div class="control"><label>Subtitle color</label><input id="smallInk" type="color" value="#b48a9b"></div></div>
+<div class="group"><h2>09 · Export</h2><div class="row"><button id="download" class="primary">♡ Download PNG</button><button id="reset" class="danger">Reset all</button></div><p class="hint">PNG high resolution (3×). Pastikan semua foto dan dekorasi sudah sesuai sebelum mengunduh.</p></div>
 </section>
-
 <section class="preview">
-<div class="previewhead">
-<h2>Your photobooth preview ♡</h2>
-<span class="hint">Live preview</span>
-</div>
-<div class="wrap">
-<div id="strip">
-<div id="grid"></div>
-<div id="stickerLayer"></div>
-<div class="footer">
-<div class="title" id="title">sweet memories ♡</div>
-<div class="subtitle" id="subtitle">a little moment to remember</div>
-<div class="date" id="date"></div>
-</div>
-</div>
-</div>
+<div class="previewhead"><h2>✧ Your photostrip</h2><span class="hint">Live preview</span></div>
+<div class="wrap"><div id="strip"><div id="grid"></div><div class="footer"><div class="title" id="title">sweet memories ♡</div><div class="subtitle" id="subtitle">a little moment to remember</div><div class="date" id="date"></div></div><div id="stickerLayer"></div></div></div>
 </section>
 </main>
-
-<div id="camera">
-<div class="camBox">
-<h2>Take a little picture ♡</h2>
-<video id="video" autoplay playsinline></video>
-<div id="count"></div>
-<button class="primary" id="capture">Capture</button>
-<button id="closeCam">Close</button>
-<p class="hint">Camera needs permission and HTTPS or localhost.</p>
-</div>
-</div>
+<div id="camera"><div class="camBox"><video id="video" autoplay playsinline></video><div id="count">♡</div><div class="row" style="justify-content:center"><button id="capture" class="primary">Capture</button><button id="closeCam">Close</button></div></div></div>
 <div id="toast"></div>
-
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
-const cfg={1:[1,1,.72,360],2:[2,1,.78,420],3:[1,3,1.33,360],4:[2,2,.95,420],6:[2,3,.85,420]};
-const palettes={
-coquette:['#fff0f5','#e8b9ca','#a86682'],
-sweet:['#ffe5ee','#efabc5','#b85e83'],
-lavender:['#f1eaff','#cbb9e9','#8069a7'],
-cream:['#fff4df','#e6cfaa','#967b52'],
-cherry:['#fff0ef','#df9a9e','#a94f5c'],
-vintage:['#f1e5d6','#bda58b','#78634f']
-};
-let n=1,imgs=[],decos=[],chosen=-1,frame=null,stream=null;
-const say=t=>{
- $('toast').textContent=t;
- $('toast').classList.add('show');
- setTimeout(()=>$('toast').classList.remove('show'),2000);
-};
+let imgs=[],n=1,frame=null,decos=[],chosen=-1,stream=null;
+const cfg={1:[1,1,1,300],2:[2,1,1,360],3:[1,3,1,300],4:[2,2,1,360],6:[2,3,1,360]};
+const palettes={coquette:['#fff0f5','#e8b9ca','#a86682'],sweet:['#ffe4ef','#f3a9c5','#bd547f'],lavender:['#f1eaff','#cbb9ef','#8064a8'],cream:['#fff5e6','#e5c9a8','#96704f'],cherry:['#fff0f0','#e9a0a0','#a83d52'],vintage:['#f3e9dc','#cbb69b','#806b55']};
 $('footerDate').value=new Date().toISOString().slice(0,10);
-const filters={
-none:'none',
-soft:'saturate(1.08) sepia(.08) hue-rotate(315deg) brightness(1.04)',
-warm:'sepia(.22) saturate(.9) brightness(1.04)',
-vintage:'sepia(.35) contrast(.92) saturate(.78)',
-dreamy:'saturate(.85) brightness(1.13)',
-bw:'grayscale(1)'
-};
-
+const filters={none:'none',soft:'saturate(1.08) sepia(.08) hue-rotate(315deg) brightness(1.04)',warm:'sepia(.22) saturate(.9) brightness(1.04)',vintage:'sepia(.35) contrast(.92) saturate(.78)',dreamy:'saturate(.85) brightness(1.13)',bw:'grayscale(1)'};
+function say(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
 function drawStickers(){
  const layer=$('stickerLayer');
  layer.innerHTML='';
@@ -285,9 +57,9 @@ function drawStickers(){
    layer.querySelectorAll('.sticker').forEach((node,index)=>node.classList.toggle('sel',index===i));
    e.setPointerCapture?.(ev.pointerId);
    const stripRect=$('strip').getBoundingClientRect();
-   const startX=ev.clientX,startY=ev.clientY;
-   const startLeft=s.x,startTop=s.y;
-   let raf=0,latestX=ev.clientX,latestY=ev.clientY;
+   const startX=ev.clientX, startY=ev.clientY;
+   const startLeft=s.x, startTop=s.y;
+   let raf=0, latestX=ev.clientX, latestY=ev.clientY;
    const paint=()=>{
     raf=0;
     const dx=(latestX-startX)/stripRect.width*100;
@@ -299,7 +71,7 @@ function drawStickers(){
    };
    const move=event=>{
     latestX=event.clientX;latestY=event.clientY;
-    if(!raf)raf=requestAnimationFrame(paint);
+    if(!raf) raf=requestAnimationFrame(paint);
    };
    const finish=()=>{
     if(raf){cancelAnimationFrame(raf);paint();}
@@ -316,285 +88,64 @@ function drawStickers(){
   layer.append(e);
  });
 }
-
 function render(){
- const [cols,rows,ratio,width]=cfg[n];
- const grid=$('grid'),strip=$('strip');
- const gap=+$('gap').value;
- const pad=+$('pad').value;
- const border=+$('bw').value;
- const photoBorder=$('photoOutline').checked?+$('photoBw').value:0;
-
+ const [cols,rows,ratio,width]=cfg[n],grid=$('grid'),strip=$('strip');
+ const gap=+$('gap').value,pad=+$('pad').value,border=+$('bw').value,photoBorder= $('photoOutline').checked ? +$('photoBw').value : 0;
  grid.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;
- grid.style.gap=gap+'px';
- grid.innerHTML='';
-
+ grid.style.gap=gap+'px';grid.innerHTML='';
  const contentWidth=width-(2*pad)-(2*border);
  const cellWidth=(contentWidth-gap*(cols-1))/cols;
-
  for(let i=0;i<n;i++){
-  let cell=document.createElement('div');
-  cell.className='cell';
+  let cell=document.createElement('div');cell.className='cell';
   let h=n===3?cellWidth/1.33:+$('ht').value;
   cell.style.height=Math.max(90,h)+'px';
   cell.style.borderRadius=$('rad').value+'px';
   cell.style.border=photoBorder?`${photoBorder}px solid ${$('edge').value}`:'0';
-
-  // Custom image becomes the background layer of each photo slot.
-  if(frame){
-   let art=document.createElement('img');
-   art.className='frameArt';
-   art.src=frame;
-   cell.append(art);
-  }
-
-  // The user's photo sits above the custom image with a small inset.
-  if(imgs[i]){
-   let im=new Image();
-   im.className=frame?'photoContent':'';
-   im.src=imgs[i];
-   im.style.filter=filters[$('filter').value];
-   cell.append(im);
-  }else{
-   let e=document.createElement('div');
-   e.className=frame?'empty frameEmpty':'empty';
-   e.textContent=`♡ Photo ${i+1}`;
-   cell.append(e);
-  }
+  if(imgs[i]){let im=new Image();im.src=imgs[i];im.style.filter=filters[$('filter').value];cell.append(im)}
+  else{let e=document.createElement('div');e.className='empty';e.textContent=`♡ Photo ${i+1}`;cell.append(e)}
   grid.append(cell);
  }
-
  strip.style.width=`min(100%,${width}px)`;
- strip.style.padding=pad+'px';
- strip.style.background=$('bg').value;
+ strip.style.padding=pad+'px';strip.style.backgroundColor=$('bg').value;
+ strip.style.backgroundImage=frame?`url("${frame}")`:'none';
+ strip.style.backgroundSize='cover';strip.style.backgroundPosition='center';strip.style.backgroundRepeat='no-repeat';
  strip.style.border=border?`${border}px solid ${$('edge').value}`:'0';
-
  $('title').textContent=$('footerTitle').value;
  $('title').style.color=$('ink').value;
  $('title').style.fontFamily=`"${$('font').value}"`;
  $('title').style.fontSize=$('titleSize').value+'px';
-
  $('subtitle').textContent=$('footerSubtitle').value;
  $('subtitle').style.fontSize=$('smallSize').value+'px';
  $('subtitle').style.color=$('smallInk').value;
-
- $('date').textContent=$('footerDate').value
-  ?new Date($('footerDate').value+'T00:00:00').toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'})
-  :'';
+ $('date').textContent=$('footerDate').value?new Date($('footerDate').value+'T00:00:00').toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'}):'';
  $('date').style.fontSize=$('smallSize').value+'px';
  $('date').style.color=$('smallInk').value;
  $('date').style.letterSpacing=$('letter').value+'px';
-
  $('countPhotos').textContent=`${imgs.length}/6 photos selected`;
  $('layouts').querySelectorAll('button').forEach(b=>b.classList.toggle('primary',+b.dataset.n===n));
-
  [['bw','bwV'],['photoBw','photoBwv'],['gap','gapV'],['rad','radV'],['pad','padV'],['ht','htV'],['titleSize','titleSizeV'],['smallSize','smallSizeV'],['letter','letterV']].forEach(([a,b])=>$(b).textContent=$(a).value);
  drawStickers();
 }
-
-$('photos').onchange=e=>{
- [...e.target.files].filter(f=>f.type.startsWith('image/')).forEach(f=>{
-  if(imgs.length>=6){say('Maksimal 6 foto ♡');return}
-  let r=new FileReader();
-  r.onload=x=>{imgs.push(x.target.result);render()};
-  r.readAsDataURL(f);
- });
- e.target.value='';
-};
+$('photos').onchange=e=>{[...e.target.files].filter(f=>f.type.startsWith('image/')).forEach(f=>{if(imgs.length>=6){say('Maksimal 6 foto ♡');return}let r=new FileReader();r.onload=x=>{imgs.push(x.target.result);render()};r.readAsDataURL(f)});e.target.value=''};
 $('clearPhotos').onclick=()=>{imgs=[];render()};
 $('layouts').onclick=e=>{let b=e.target.closest('[data-n]');if(b){n=+b.dataset.n;render()}};
 $('themes').onclick=e=>{let b=e.target.closest('[data-theme]');if(b){[$('bg').value,$('edge').value,$('ink').value]=palettes[b.dataset.theme];render()}};
-$('random').onclick=()=>{
- let p=Object.values(palettes)[Math.floor(Math.random()*6)];
- [$('bg').value,$('edge').value,$('ink').value]=p;
- render();
-};
-
+$('random').onclick=()=>{let p=Object.values(palettes)[Math.floor(Math.random()*6)];[$('bg').value,$('edge').value,$('ink').value]=p;render()};
 ['bg','edge','ink','bw','photoBw','photoOutline','gap','rad','pad','ht','filter','footerTitle','footerSubtitle','footerDate','font','titleSize','smallSize','letter','smallInk'].forEach(id=>$(id).addEventListener('input',render));
-
-$('stickers').onclick=e=>{
- let b=e.target.closest('[data-s]');
- if(b){decos.push({char:b.dataset.s,x:42,y:40,size:32});chosen=decos.length-1;drawStickers()}
-};
+$('stickers').onclick=e=>{let b=e.target.closest('[data-s]');if(b){decos.push({char:b.dataset.s,x:42,y:40,size:32});chosen=decos.length-1;drawStickers()}};
 $('bigger').onclick=()=>{if(chosen>=0){decos[chosen].size=Math.min(100,decos[chosen].size+6);drawStickers()}};
 $('smaller').onclick=()=>{if(chosen>=0){decos[chosen].size=Math.max(12,decos[chosen].size-6);drawStickers()}};
 $('delSticker').onclick=()=>{if(chosen>=0){decos.splice(chosen,1);chosen=-1;drawStickers()}};
 $('clearStickers').onclick=()=>{decos=[];chosen=-1;drawStickers()};
-
-// Custom frame: load any PNG/JPG and use it as the decorative layer for every slot.
-$('frame').onchange=e=>{
- let f=e.target.files[0];
- if(f){
-  if(frame)URL.revokeObjectURL(frame);
-  frame=URL.createObjectURL(f);
-  render();
- }
-};
-$('removeFrame').onclick=()=>{
- if(frame)URL.revokeObjectURL(frame);
- frame=null;
- $('frame').value='';
- render();
-};
-
-const load=src=>new Promise((ok,no)=>{
- let im=new Image();
- im.onload=()=>ok(im);
- im.onerror=no;
- im.src=src;
-});
-
-$('download').onclick=async()=>{
- try{
-  let strip=$('strip');
-  let r=strip.getBoundingClientRect();
-  let c=document.createElement('canvas'),scaleFactor=3;
-  c.width=r.width*scaleFactor;
-  c.height=r.height*scaleFactor;
-  let x=c.getContext('2d');
-  x.scale(scaleFactor,scaleFactor);
-  x.fillStyle=$('bg').value;
-  x.fillRect(0,0,r.width,r.height);
-
-  let bw=+$('bw').value;
-  if(bw){
-   x.strokeStyle=$('edge').value;
-   x.lineWidth=bw;
-   x.strokeRect(bw/2,bw/2,r.width-bw,r.height-bw);
-  }
-
-  for(let i=0;i<$('grid').children.length;i++){
-   let el=$('grid').children[i];
-   let q=el.getBoundingClientRect();
-   let px=q.left-r.left,py=q.top-r.top,w=q.width,h=q.height;
-
-   x.save();
-   x.beginPath();
-   x.roundRect(px,py,w,h,+$('rad').value);
-   x.clip();
-
-   // Draw uploaded frame image as the base layer in each slot.
-   if(frame){
-    let art=await load(frame);
-    x.drawImage(art,px,py,w,h);
-   }
-
-   // Draw photo above the frame image with the same inset as the preview.
-   if(imgs[i]){
-    let im=await load(imgs[i]);
-    let inset=frame?Math.min(w,h)*.07:0;
-    let iwBox=w-2*inset,ihBox=h-2*inset;
-    let coverScale=Math.max(iwBox/im.width,ihBox/im.height);
-    let iw=im.width*coverScale,ih=im.height*coverScale;
-    x.filter=filters[$('filter').value];
-    x.drawImage(im,px+inset+(iwBox-iw)/2,py+inset+(ihBox-ih)/2,iw,ih);
-   }else{
-    x.fillStyle='#fff8fa';
-    let inset=frame?Math.min(w,h)*.07:0;
-    x.fillRect(px+inset,py+inset,w-2*inset,h-2*inset);
-   }
-   x.restore();
-
-   if($('photoOutline').checked&&+$('photoBw').value>0){
-    x.save();
-    x.beginPath();
-    x.roundRect(px,py,w,h,+$('rad').value);
-    x.strokeStyle=$('edge').value;
-    x.lineWidth=+$('photoBw').value;
-    x.stroke();
-    x.restore();
-   }
-  }
-
-  x.filter='none';
-  decos.forEach(d=>{
-   x.font=`${d.size}px sans-serif`;
-   x.fillText(d.char,r.width*d.x/100,r.height*d.y/100+d.size*.8);
-  });
-
-  let titleR=$('title').getBoundingClientRect();
-  let ty=titleR.top-r.top+titleR.height*.7;
-  x.textAlign='center';
-  x.fillStyle=$('ink').value;
-  x.font=`${$('titleSize').value}px "${$('font').value}"`;
-  x.fillText($('footerTitle').value,r.width/2,ty,r.width-20);
-
-  let smallY=ty+Math.max(16,+$('titleSize').value*.9);
-  x.font=`${$('smallSize').value}px "DM Sans"`;
-  x.fillStyle=$('smallInk').value;
-
-  if($('footerSubtitle').value){
-   x.fillText($('footerSubtitle').value,r.width/2,smallY,r.width-20);
-   smallY+=+$('smallSize').value+5;
-  }
-  if($('date').textContent){
-   x.fillText($('date').textContent,r.width/2,smallY,r.width-20);
-  }
-
-  let a=document.createElement('a');
-  a.download='lovey-studio-photobooth.png';
-  a.href=c.toDataURL('image/png');
-  a.click();
-  say('PNG berhasil disimpan ♡');
- }catch(e){
-  console.error(e);
-  say('Export gagal, coba browser terbaru');
- }
-};
-
-$('reset').onclick=()=>{
- imgs=[];decos=[];chosen=-1;n=1;
- [$('bg').value,$('edge').value,$('ink').value]=palettes.coquette;
- [['bw',0],['photoBw',2],['gap',10],['rad',4],['pad',18],['ht',170]].forEach(([id,v])=>$(id).value=v);
- $('photoOutline').checked=true;
- $('filter').value='none';
- $('footerTitle').value='sweet memories ♡';
- $('footerSubtitle').value='a little moment to remember';
- $('titleSize').value=20;
- $('smallSize').value=10;
- $('letter').value=1;
- $('smallInk').value='#b48a9b';
- $('footerDate').value=new Date().toISOString().slice(0,10);
- $('font').value='Pacifico';
- $('removeFrame').click();
- render();
-};
-
-$('openCam').onclick=async()=>{
- try{
-  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
-  $('video').srcObject=stream;
-  $('camera').classList.add('open');
- }catch(e){
-  say('Izinkan kamera dan gunakan HTTPS atau localhost');
- }
-};
-function close(){
- if(stream)stream.getTracks().forEach(t=>t.stop());
- stream=null;
- $('video').srcObject=null;
- $('camera').classList.remove('open');
- $('count').textContent='';
-}
+$('frame').onchange=e=>{let f=e.target.files[0];if(f){if(frame)URL.revokeObjectURL(frame);frame=URL.createObjectURL(f);render()}};
+$('removeFrame').onclick=()=>{if(frame)URL.revokeObjectURL(frame);frame=null;$('frame').value='';render()};
+const load=src=>new Promise((ok,no)=>{let im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=src});
+$('download').onclick=async()=>{try{let strip=$('strip'),r=strip.getBoundingClientRect(),c=document.createElement('canvas'),s=3;c.width=r.width*s;c.height=r.height*s;let x=c.getContext('2d');x.scale(s,s);x.fillStyle=$('bg').value;x.fillRect(0,0,r.width,r.height);if(frame){let frameImage=await load(frame),cover=Math.max(r.width/frameImage.width,r.height/frameImage.height),fw=frameImage.width*cover,fh=frameImage.height*cover;x.drawImage(frameImage,(r.width-fw)/2,(r.height-fh)/2,fw,fh)}let bw=+$('bw').value;if(bw){x.strokeStyle=$('edge').value;x.lineWidth=bw;x.strokeRect(bw/2,bw/2,r.width-bw,r.height-bw)}for(let i=0;i<$('grid').children.length;i++){let el=$('grid').children[i],q=el.getBoundingClientRect(),px=q.left-r.left,py=q.top-r.top,w=q.width,h=q.height;x.save();x.beginPath();x.roundRect(px,py,w,h,+$('rad').value);x.clip();if(imgs[i]){let im=await load(imgs[i]),scale=Math.max(w/im.width,h/im.height),iw=im.width*scale,ih=im.height*scale;x.filter=filters[$('filter').value];x.drawImage(im,px+(w-iw)/2,py+(h-ih)/2,iw,ih)}else{x.fillStyle='#fff8fa';x.fillRect(px,py,w,h)}x.restore();if($('photoOutline').checked&&+$('photoBw').value>0){x.save();x.beginPath();x.roundRect(px,py,w,h,+$('rad').value);x.strokeStyle=$('edge').value;x.lineWidth=+$('photoBw').value;x.stroke();x.restore()}}x.filter='none';decos.forEach(d=>{x.font=`${d.size}px sans-serif`;x.fillText(d.char,r.width*d.x/100,r.height*d.y/100+d.size*.8)});let titleR=$('title').getBoundingClientRect(),ty=titleR.top-r.top+titleR.height*.7;x.textAlign='center';x.fillStyle=$('ink').value;x.font=`${$('titleSize').value}px "${$('font').value}"`;x.fillText($('footerTitle').value,r.width/2,ty,r.width-20);let smallY=ty+Math.max(16,+$('titleSize').value*.9);x.font=`${$('smallSize').value}px "DM Sans"`;x.fillStyle=$('smallInk').value;if($('footerSubtitle').value){x.fillText($('footerSubtitle').value,r.width/2,smallY,r.width-20);smallY+=+$('smallSize').value+5}if($('date').textContent){x.fillText($('date').textContent,r.width/2,smallY,r.width-20)}let a=document.createElement('a');a.download='lovey-studio-photobooth.png';a.href=c.toDataURL('image/png');a.click();say('PNG berhasil disimpan ♡')}catch(e){console.error(e);say('Export gagal, coba browser terbaru')}};
+$('reset').onclick=()=>{imgs=[];decos=[];chosen=-1;n=1;[$('bg').value,$('edge').value,$('ink').value]=palettes.coquette;[['bw',0],['photoBw',2],['gap',10],['rad',4],['pad',18],['ht',170]].forEach(([id,v])=>$(id).value=v);$('photoOutline').checked=true;$('filter').value='none';$('footerTitle').value='sweet memories ♡';$('footerSubtitle').value='a little moment to remember';$('titleSize').value=20;$('smallSize').value=10;$('letter').value=1;$('smallInk').value='#b48a9b';$('footerDate').value=new Date().toISOString().slice(0,10);$('font').value='Pacifico';$('removeFrame').click();render()};
+$('openCam').onclick=async()=>{try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});$('video').srcObject=stream;$('camera').classList.add('open')}catch(e){say('Izinkan kamera dan gunakan HTTPS atau localhost')}};
+function close(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('video').srcObject=null;$('camera').classList.remove('open');$('count').textContent=''}
 $('closeCam').onclick=close;
-$('capture').onclick=async()=>{
- if(!stream)return;
- for(let i=3;i>0;i--){
-  $('count').textContent=i;
-  await new Promise(r=>setTimeout(r,700));
- }
- if(imgs.length>=6){say('Slot foto penuh');return}
- let v=$('video'),c=document.createElement('canvas');
- c.width=v.videoWidth;c.height=v.videoHeight;
- let x=c.getContext('2d');
- x.translate(c.width,0);x.scale(-1,1);
- x.drawImage(v,0,0);
- imgs.push(c.toDataURL('image/jpeg',.92));
- render();
- $('count').textContent='♡';
-};
+$('capture').onclick=async()=>{if(!stream)return;for(let i=3;i>0;i--){$('count').textContent=i;await new Promise(r=>setTimeout(r,700))}if(imgs.length>=6){say('Slot foto penuh');return}let v=$('video'),c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;let x=c.getContext('2d');x.translate(c.width,0);x.scale(-1,1);x.drawImage(v,0,0);imgs.push(c.toDataURL('image/jpeg',.92));render();$('count').textContent='♡'};
 render();
 })();
-</script>
-</body>
-</html>
+</script></body></html>
